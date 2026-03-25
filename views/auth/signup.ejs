@@ -1,0 +1,25 @@
+<%- include("../layouts/main", {
+  title: "Sign up",
+  body: `
+    <h1>Sign up</h1>
+    <form action="/auth/signup" method="POST">
+      <div>
+        <label>Email</label>
+        <input type="email" name="email" required />
+      </div>
+      <div>
+        <label>Username</label>
+        <input type="text" name="username" required />
+      </div>
+      <div>
+        <label>Display name</label>
+        <input type="text" name="displayName" />
+      </div>
+      <div>
+        <label>Password</label>
+        <input type="password" name="password" required />
+      </div>
+      <button type="submit">Create account</button>
+    </form>
+  `
+}) %>

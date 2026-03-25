@@ -1,0 +1,28 @@
+<%- include("../layouts/main", {
+  title: "Users",
+  body: `
+    <h1>All users</h1>
+    <ul>
+      ${users
+        .map(
+          (u) => `
+        <li>
+          <a href="/users/${u.id}">${u.profile?.displayName || u.username}</a>
+          ${
+            u.id === currentUser.id
+              ? "(You)"
+              : u.followStatus === "ACCEPTED"
+              ? "(Following)"
+              : u.followStatus === "PENDING"
+              ? "(Requested)"
+              : `<form action="/follows/${u.id}/request" method="POST" style="display:inline;">
+                  <button type="submit">Follow</button>
+                 </form>`
+          }
+        </li>
+      `
+        )
+        .join("")}
+    </ul>
+  `
+}) %>

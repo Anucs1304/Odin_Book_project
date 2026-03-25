@@ -1,0 +1,45 @@
+<%- include("../layouts/main", {
+  title: post.author.profile?.displayName || post.author.username,
+  body: `
+    <h1>Post</h1>
+
+    <div style="margin-bottom: 20px; padding: 15px; border: 1px solid #ddd; border-radius: 6px;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <img src="${post.author.profile?.avatarUrl}" width="50" height="50" style="border-radius: 50%;" />
+        <div>
+          <strong>${post.author.profile?.displayName || post.author.username}</strong><br />
+          <small>${new Date(post.createdAt).toLocaleString()}</small>
+        </div>
+      </div>
+
+      <p style="margin-top: 15px;">${post.content}</p>
+
+      <form action="/posts/${post.id}/like" method="POST" style="margin-top: 10px;">
+        <button type="submit">Like (${post.likes.length})</button>
+      </form>
+    </div>
+
+    <h2>Comments (${post.comments.length})</h2>
+
+    <ul style="list-style: none; padding-left: 0;">
+      ${post.comments
+        .map(
+          (c) => `
+        <li style="margin-bottom: 15px; padding: 10px; border: 1px solid #eee; border-radius: 6px;">
+          <strong>${c.author.profile?.displayName || c.author.username}</strong>
+          <small> - ${new Date(c.createdAt).toLocaleString()}</small>
+          <p>${c.content}</p>
+        </li>
+      `
+        )
+        .join("")}
+    </ul>
+
+    <h3>Add a comment</h3>
+    <form action="/comments/${post.id}" method="POST">
+      <textarea name="content" rows="3" style="width:100%;" required></textarea>
+      <br />
+      <button type="submit" style="margin-top: 10px;">Comment</button>
+    </form>
+  `
+}) %>

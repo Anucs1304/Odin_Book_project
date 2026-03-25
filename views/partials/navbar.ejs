@@ -1,0 +1,17 @@
+<nav>
+  <div>
+    <a href="/posts/feed">Feed</a> |
+    <a href="/users">Users</a>
+  </div>
+  <div style="float:right;">
+    <% if (currentUser) { %>
+      <span><%= currentUser.username %></span>
+      <form action="/auth/logout" method="POST" style="display:inline;">
+        <button type="submit">Logout</button>
+      </form>
+    <% } else { %>
+      <a href="/auth/login">Login</a> |
+      <a href="/auth/signup">Sign up</a>
+    <% } %>
+  </div>
+</nav>

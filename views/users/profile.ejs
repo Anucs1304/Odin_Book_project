@@ -1,0 +1,23 @@
+<%- include("../layouts/main", {
+  title: user.profile?.displayName || user.username,
+  body: `
+    <h1>${user.profile?.displayName || user.username}</h1>
+    <img src="${user.profile?.avatarUrl}" alt="avatar" width="80" height="80" />
+    <p>${user.profile?.bio || ""}</p>
+
+    <h2>Posts</h2>
+    <ul>
+      ${user.posts
+        .map(
+          (p) => `
+        <li>
+          <p>${p.content}</p>
+          <small>${new Date(p.createdAt).toLocaleString()}</small>
+          <p>${p.likes.length} likes, ${p.comments.length} comments</p>
+        </li>
+      `
+        )
+        .join("")}
+    </ul>
+  `
+}) %>

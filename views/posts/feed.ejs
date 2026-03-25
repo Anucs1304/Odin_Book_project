@@ -1,0 +1,42 @@
+<%- include("../layouts/main", {
+  title: "Feed",
+  body: `
+    <h1>Your feed</h1>
+    <p><a href="/posts/new">Create new post</a></p>
+    <ul>
+      ${posts
+        .map(
+          (p) => `
+        <li style="margin-bottom:20px;">
+          <strong>${p.author.profile?.displayName || p.author.username}</strong>
+          <small> - ${new Date(p.createdAt).toLocaleString()}</small>
+          <p>${p.content}</p>
+          <a href="/posts/<%= p.id %>">View post</a>
+          
+          <form action="/posts/${p.id}/like" method="POST" style="display:inline;">
+            <button type="submit">Like (${p.likes.length})</button>
+          </form>
+          <h4>Comments (${p.comments.length})</h4>
+          <ul>
+            ${p.comments
+              .map(
+                (c) => `
+              <li>
+                <strong>${c.author.profile?.displayName || c.author.username}</strong>:
+                ${c.content}
+              </li>
+            `
+              )
+              .join("")}
+          </ul>
+          <form action="/comments/${p.id}" method="POST">
+            <input type="text" name="content" placeholder="Add a comment" required />
+            <button type="submit">Comment</button>
+          </form>
+        </li>
+      `
+        )
+        .join("")}
+    </ul>
+  `
+}) %>
